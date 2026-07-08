@@ -1,0 +1,23 @@
+body{
+    color: white;
+    background-color: #81D8D0;
+}
+
+.logout-button {
+    background-color: red;
+}
+
+
+.logout-button:hover {
+    background-color: rgb(red, green, blue);
+}
+
+.card a {
+    color: blue;
+}
+.menu a:last-child{
+    background-color: #6c757d;
+}
+.menu a:last-child:hover{
+    background-color: #565e64;
+}

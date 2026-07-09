@@ -14,7 +14,28 @@ require_once 'db.php';
 
     }
 
-    function findUserByLogin($login)
+   function findUserById(int $id)
+{
+    $pdo = getDb();
+
+    $sql = "SELECT * FROM users WHERE id = :id";
+
+    $stmt = $pdo->prepare($sql);
+
+    $stmt->execute([
+        "id" => $id
+    ]);
+
+    $user = $stmt->fetch();
+
+    if($user === false){
+        return null;
+    }
+
+    return $user;
+}
+
+ function findUserByLogin(string $login)
     {
        $pdo = getDb();
 
@@ -34,7 +55,26 @@ require_once 'db.php';
 
        return $user;
     }
+function findUserByCity($city)
+    {
+       $pdo = getDb();
 
+       $sql = "SELECT * FROM city WHERE city = :city;";
+
+       $stmt = $pdo->prepare($sql);
+
+       $stmt->execute([
+        "city" => $city
+       ]);
+
+       $user = $stmt->fetch();
+
+       if($user === false){
+        return null;
+       }
+
+       return $user;
+    }
      function checkUser($login, $password)
     {
         $user = findUserByLogin($login);
@@ -70,6 +110,46 @@ require_once 'db.php';
 
     }
 
+    function UpdateUser(array $user)
+    {
+        $pdo = getDb();
+
+       $sql = "
+           UPDATE users
+           SET
+                login = :login,
+                email = :email,
+                name = :name,
+                age = :age,
+                city = :city
+           WHERE id = :id
+       ";
+        $stmt = $pdo->prepare($sql);
+
+
+        $stmt->execute([
+            "id" => $user["id"],
+            "login" => $user["login"],
+            "email" => $user["email"],
+            "name" => $user["name"],
+            "age" => $user["age"],
+            "city" => $user["city"]
+        ]);
+
+
+    }
+
+function deleteUser(int $id)
+{
+    $pdo = getDb();
+    $sql = "DELETE FROM users WHERE id = :id";
+
+    $stmt = $pdo->prepare($sql);
+
+    $stmt->execute([
+        "id" => $id
+    ]);
+}
 
     function isAuth(){
         return isset($_SESSION["login"]);

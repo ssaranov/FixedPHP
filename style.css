@@ -21,3 +21,9 @@ body{
 .menu a:last-child:hover{
     background-color: #565e64;
 }
+.delete-link{
+    color:#a71d2a;
+}
+.delete-link:hover{
+    color:#a71d2a;
+}

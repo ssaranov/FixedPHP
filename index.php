@@ -45,6 +45,7 @@ session_start();
             <a href="showUsers.php">Пользователи</a>
             <a href="logoutp.php">Выход</a>
             <a href="usersOnline.php">Онлайн пользователи</a>
+            <a href="searchUser.php">Пользователи с Элисты</a>
         <?php else: ?>
             <a href="addUser.php">Регистрация</a>
             <a href="login.php">Вход</a>

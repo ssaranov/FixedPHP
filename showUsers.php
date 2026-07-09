@@ -49,6 +49,9 @@ session_start();
                         echo "<th>Name</th>";
                         echo "<th>City</th>";
                         echo "<th>Age</th>";
+                        echo "<th>Profile</th>";
+                        echo "<th>Edit</th>";
+                        echo "<th>Delete</th>";
                     echo "</tr>";
 
                     foreach ($users as $user)
@@ -61,18 +64,23 @@ session_start();
                         $age = htmlspecialchars($user["age"]);
                         $city = htmlspecialchars($user["city"]);
 
-                        $profileUrl = "profile.php?login=" . urlencode($user["login"]);
+                        $profileUrl = "profile.php?id=" . urlencode($id);
+                        $editUrl = "editUser.php?id=" . urldecode($id);
+                        $DelUrl = "deleteUser.php?id=" . urldecode($id);
+
 
 
                         echo "<tr>";
                             echo"<th>$id<th>";
                             echo "<td>$login</td>";
                             echo "<td>$password</td>";
-                            echo "<td>$email[2]</td>";
+                            echo "<td>$email</td>";//я тут удалил[2]
                             echo "<td>$name</td>";
                             echo "<td>$age</td>";
                             echo "<td>$city</td>";
-                            echo "<td><a href='$profileUrl'>Открыть</a></td>";                            
+                            echo "<td><a href='$profileUrl'>Открыть</a></td>";
+                            echo "<td><a href='$editUrl'>Редактировать</a></td>";  
+                            echo "<td><a class='delete-link' href='$DelUrl'>Удалить</a></td>";                              
                         echo "</tr>";                   
                     }       
 

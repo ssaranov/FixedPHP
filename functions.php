@@ -59,21 +59,15 @@ function findUserByCity($city)
     {
        $pdo = getDb();
 
-       $sql = "SELECT * FROM city WHERE city = :city;";
+       $sql = "SELECT * FROM users WHERE city LIKE :city ORDER BY id DESC";
 
        $stmt = $pdo->prepare($sql);
 
        $stmt->execute([
-        "city" => $city
+        "city" =>"%". $city ."%"
        ]);
+       return $stmt->fetchAll();
 
-       $user = $stmt->fetch();
-
-       if($user === false){
-        return null;
-       }
-
-       return $user;
     }
      function checkUser($login, $password)
     {
@@ -163,4 +157,19 @@ function deleteUser(int $id)
             }
             return findUserByLogin($_SESSION["login"]);
     }
+
+
+    function UpdateUserPassword(int $id,string $passwordHash){
+          $pdo = getDb();
+
+          $sql= "UPDATE users SET password = :password WHERE id = :id";
+
+          $stmt = $pdo->prepare($sql);
+
+          $stmt->execute([
+            "password" => $passwordHash,
+            "id" => $id
+          ]);
+    }
+    
 ?>

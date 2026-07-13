@@ -29,64 +29,54 @@ session_start();
             <a href="showUsers.php">Пользователи</a>
         <?php endif; ?>
     </nav>
+    <div class="card">
+        <h2>Зарег Пользователи</h2>
 
-    <hr>
-<div class="card">
-    <?php
+<?php if(count($users) === 0):?>
+    <p>Пользователей пока нету</p>
+    <?php else: ?>
+        <table>
+        <tr>
+            <th>ID</th>
+            <th>Login</th>
+            <th>Email</th>
+            <th>Name</th>
+            <th>Age</th>
+            <th>City</th>
+            <th>Profile</th>
+            <th>Edit</th>
+            <th>Delete</th>
+        </tr>
 
-            if (count($users) === 0)
-            {
-                echo "<p>Пользователей пока нет</p>";
-            }
-            else
-            {
-                echo "<table border='1'>";
-                    echo "<tr>";
-                        echo"<th>ID<th>";
-                        echo "<th>Логин</th>";
-                        echo "<th>Пароль</th>";
-                        echo "<th>Email</th>";
-                        echo "<th>Name</th>";
-                        echo "<th>City</th>";
-                        echo "<th>Age</th>";
-                        echo "<th>Profile</th>";
-                        echo "<th>Edit</th>";
-                        echo "<th>Delete</th>";
-                    echo "</tr>";
+        <?php foreach($users as $user): ?>
+            <tr>
+                <td><?php echo htmlspecialchars($user["id"])?></td>
+                <td><?php echo htmlspecialchars($user["login"])?></td>
+                <td><?php echo htmlspecialchars($user["email"])?></td>
+                <td><?php echo htmlspecialchars($user["name"])?></td>
+                <td><?php echo htmlspecialchars($user["age"])?></td>
+                <td><?php echo htmlspecialchars($user["city"])?></td>
+            </tr>
+            <td>
+                <a href="profile.php?id=<?php echo urldecode($user["id"]); ?>">Открыть</a>
+            </td>
+              <td>
+                <a href="editUser.php?id=<?php echo urldecode($user["id"]); ?>">Изменить</a>
+            </td>
+            <td>
+                <form action="deleteUser.php" method="post" onsubmit="return confirm('Вы хотите удалить пользователя?');">
+                    <input type="hidden" name="id" value="<?php echo htmlspecialchars($user["id"]); ?>">
+                    <button type="submit" class="delete-button">Удалить</button>
+                </form>
+            </td>
 
-                    foreach ($users as $user)
-                    {
-                        $id = htmlspecialchars($user["id"]);
-                        $login = htmlspecialchars($user["login"]);
-                        $password = htmlspecialchars($user["password"]);
-                        $email = htmlspecialchars($user["email"]);
-                        $name = htmlspecialchars($user["name"]);
-                        $age = htmlspecialchars($user["age"]);
-                        $city = htmlspecialchars($user["city"]);
+        <?php endforeach; ?>    
+        </table>
+        <?php endif; ?>
 
-                        $profileUrl = "profile.php?id=" . urlencode($id);
-                        $editUrl = "editUser.php?id=" . urldecode($id);
-                        $DelUrl = "deleteUser.php?id=" . urldecode($id);
+    </div>
 
 
-
-                        echo "<tr>";
-                            echo"<th>$id<th>";
-                            echo "<td>$login</td>";
-                            echo "<td>$password</td>";
-                            echo "<td>$email</td>";//я тут удалил[2]
-                            echo "<td>$name</td>";
-                            echo "<td>$age</td>";
-                            echo "<td>$city</td>";
-                            echo "<td><a href='$profileUrl'>Открыть</a></td>";
-                            echo "<td><a href='$editUrl'>Редактировать</a></td>";  
-                            echo "<td><a class='delete-link' href='$DelUrl'>Удалить</a></td>";                              
-                        echo "</tr>";                   
-                    }       
-
-                echo "</table>";
-            }
-    ?>
 </div>
 </div>
 </body>

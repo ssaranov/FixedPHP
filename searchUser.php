@@ -2,7 +2,6 @@
 session_start();
 require_once "functions.php";
 $users = readUsers();
-$usersElista = findUserByCity("Элиста");
 
 ?>
 
@@ -50,7 +49,7 @@ $usersElista = findUserByCity("Элиста");
                         echo "<th>Profile</th>";
                     echo "</tr>";
 
-                    foreach ($usersElista as $user)
+                    foreach ($users as $user)
                     {
                         $id = htmlspecialchars($user["id"]);
                         $login = htmlspecialchars($user["login"]);

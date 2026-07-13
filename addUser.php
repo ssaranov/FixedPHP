@@ -96,7 +96,7 @@ session_start();
         <p>
             <label>Name</label>
             <input type="name" name="name">
-        </p>
+        </p>s
         <p>
             <label>Age</label>
             <input type="age" name="age">

@@ -21,9 +21,20 @@ body{
 .menu a:last-child:hover{
     background-color: #565e64;
 }
-.delete-link{
+.delete-button{
+    color:#a71d2a;
+    padding: 8px 12px;
+}
+.delete-button:hover{
     color:#a71d2a;
 }
-.delete-link:hover{
-    color:#a71d2a;
+
+td form{
+    margin: 0;
+}
+.reset-link{
+    display: inline-block;
+    margin-left: 10px;
+    color: #6c757d;
+    font-weight: bold;
 }
